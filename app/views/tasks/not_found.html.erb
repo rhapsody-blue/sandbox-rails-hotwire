@@ -1,0 +1,6 @@
+<% content_for :title, "Task not found" %>
+
+<%= page_content(narrow: true) do %>
+  <%= render "shared/back_link", path: root_path, label: "Back to tasks" %>
+  <%= render "shared/alert" do %>Task not found.<% end %>
+<% end %>
