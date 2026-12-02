@@ -22,7 +22,8 @@ services:
       # Puma still listens on 3000 inside the container.
       - "3002:3000"
     # A leftover server.pid (bind-mounted tmp/) would stop Puma from starting.
-    command: sh -c "rm -f tmp/pids/server.pid && bundle install && bin/rails db:prepare && bin/dev"
+    # bin/setup installs gems and Git hooks, prepares the database, then runs bin/dev.
+    command: sh -c "rm -f tmp/pids/server.pid && bin/setup"
     depends_on:
       postgres:
         condition: service_healthy

@@ -10,7 +10,7 @@ Ruby and Node.js are not needed on the host. The app uses import maps, so there 
 
 ## Getting Started
 
-Start the development server. This installs gems, prepares the database, and runs Puma together with the Tailwind CSS watcher:
+Start the development server. `bin/setup` installs gems and the Git hooks, prepares the database, and runs Puma together with the Tailwind CSS watcher:
 
 ```sh
 docker compose up
@@ -53,6 +53,10 @@ After editing the `Gemfile`, install the gems and restart:
 docker compose run --rm app bundle install
 docker compose restart app
 ```
+
+## Dev Container
+
+Open the repository in VS Code and choose **Dev Containers: Reopen in Container**. It attaches to the `app` service (with `postgres`) and starts the development server as `docker compose up` does; the app is at <http://localhost:3002>. Inside the container, run commands directly (for example `bin/rubocop`). Run the full test suite, including system specs, from the host with `docker compose run --rm test`.
 
 ## Logs
 
@@ -129,6 +133,14 @@ Fix RuboCop offenses automatically:
 ```sh
 docker compose run --rm app bin/rubocop -a
 ```
+
+A pre-commit hook (lefthook, `lefthook.yml`) runs RuboCop with autocorrect on staged Ruby files and re-stages the fixes. `docker compose up` installs it. To install it without starting the server:
+
+```sh
+docker compose run --rm --no-deps app git config core.hooksPath .githooks
+```
+
+From the host the hook runs inside the `app` container, so Docker must be running when you commit.
 
 Run the security scanners:
 

@@ -53,6 +53,9 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
 
+  # Git hooks manager (pre-commit RuboCop, see lefthook.yml) [https://lefthook.dev]
+  gem "lefthook", require: false
+
   # Testing framework [https://rspec.info/features/8-0/rspec-rails/]
   gem "rspec-rails"
 

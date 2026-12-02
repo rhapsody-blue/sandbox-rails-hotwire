@@ -20,6 +20,13 @@ FileUtils.chdir APP_ROOT do
   #   FileUtils.cp "config/database.yml.sample", "config/database.yml"
   # end
 
+  # Git hooks live in .githooks/ (entry point for lefthook, see lefthook.yml).
+  # Skipped outside a Git checkout, e.g. when building a Docker image.
+  if system("git rev-parse --is-inside-work-tree > /dev/null 2>&1")
+    puts "\n== Installing Git hooks =="
+    system! "git config core.hooksPath .githooks"
+  end
+
   puts "\n== Preparing database =="
   system! "bin/rails db:prepare"
   system! "bin/rails db:reset" if ARGV.include?("--reset")

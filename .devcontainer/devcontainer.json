@@ -1,0 +1,22 @@
+{
+  "name": "sandbox-rails-hotwire",
+  "dockerComposeFile": "../compose.yaml",
+  "service": "app",
+  "runServices": ["app", "postgres"],
+  "workspaceFolder": "/rails",
+  "overrideCommand": false,
+  "shutdownAction": "stopCompose",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Shopify.ruby-lsp",
+        "bradlc.vscode-tailwindcss"
+      ],
+      "settings": {
+        "rubyLsp.rubyVersionManager": { "identifier": "none" },
+        "tailwindCSS.experimental.configFile": "app/assets/tailwind/application.css",
+        "tailwindCSS.includeLanguages": { "erb": "html" }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+# Git hooks run by lefthook (https://lefthook.dev).
+#
+# The hook entry point is .githooks/pre-commit (git's core.hooksPath, set by
+# bin/setup), which runs `lefthook run pre-commit` inside the app container.
+# Do not run `lefthook install`: it would replace that entry point with
+# lefthook's own script, which needs lefthook on the host.
+pre-commit:
+  jobs:
+    - name: rubocop
+      glob:
+        - "*.rb"
+        - "*.rake"
+        - "*.ru"
+        - "Gemfile"
+        - "Rakefile"
+      # Autocorrect safe offenses, re-stage the fixed files, and fail on the rest.
+      # --force-exclusion keeps files excluded in .rubocop.yml excluded.
+      run: bin/rubocop --force-exclusion --autocorrect {staged_files}
+      stage_fixed: true
