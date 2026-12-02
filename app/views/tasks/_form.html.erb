@@ -1,0 +1,49 @@
+<%= form_with model: task, class: "grid gap-5" do |form| %>
+  <% if task.errors[:base].any? %>
+    <%= render "shared/alert" do %><%= task.errors[:base].join(", ") %><% end %>
+  <% end %>
+
+  <div class="grid gap-2 text-xs font-semibold text-foreground/80">
+    <%= form.label :title do %>
+      Task name <span class="text-rose-600">*</span>
+    <% end %>
+    <%= form.text_field :title,
+          required: true, maxlength: Task::TITLE_MAX_LENGTH,
+          placeholder: "e.g. Prepare project proposal",
+          class: field_classes("h-9 py-1"), aria: field_aria(task, :title) %>
+    <%= field_errors(task, :title) %>
+  </div>
+
+  <div class="grid gap-2 text-xs font-semibold text-foreground/80">
+    <%= form.label :description do %>
+      Description <span class="ml-1 text-[11px] font-normal text-muted-foreground">Optional</span>
+    <% end %>
+    <%= form.text_area :description,
+          rows: 5,
+          placeholder: "Add a few details to help you get started...",
+          class: field_classes("min-h-28 resize-y py-2"), aria: field_aria(task, :description) %>
+    <%= field_errors(task, :description) %>
+  </div>
+
+  <% if task.persisted? %>
+    <div class="grid gap-2 text-xs font-semibold text-foreground/80">
+      <%= form.label :status %>
+      <div class="relative">
+        <%= form.select :status, status_options, {},
+              class: field_classes("h-9 appearance-none pr-8"), aria: field_aria(task, :status) %>
+        <%= icon :chevron_down, size: 16, class: "pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-muted-foreground" %>
+      </div>
+      <%= field_errors(task, :status) %>
+    </div>
+  <% end %>
+
+  <div class="flex items-center justify-between gap-4 border-t pt-4 text-[10px] text-muted-foreground max-sm:flex-col max-sm:items-start">
+    <span><span class="text-rose-600">*</span> Required field</span>
+    <div class="flex items-center gap-2 self-end">
+      <%= link_to "Cancel", cancel_path, class: button_classes(variant: :outline, size: :form) %>
+      <%= form.button type: :submit, class: button_classes(size: :form), data: { turbo_submits_with: "Saving…" } do %>
+        <%= icon :check, size: 17 %> <%= submit_label %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

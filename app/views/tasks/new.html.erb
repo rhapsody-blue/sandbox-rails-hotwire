@@ -1,0 +1,10 @@
+<% content_for :title, "New task" %>
+
+<%= page_content(narrow: true) do %>
+  <%= render "shared/back_link", path: root_path, label: "Back to tasks" %>
+  <%= render "shared/page_header", title: "Create a task", subtitle: "Write it down, then make it happen." %>
+
+  <div class="<%= card_classes("rounded-xl p-6 max-md:p-4") %>">
+    <%= render "form", task: @task, submit_label: "Create task", cancel_path: root_path %>
+  </div>
+<% end %>

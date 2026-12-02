@@ -1,0 +1,20 @@
+<% content_for :title, @task.title %>
+
+<%= page_content(narrow: true) do %>
+  <%= render "shared/back_link", path: root_path, label: "Back to tasks" %>
+
+  <div class="<%= card_classes("rounded-xl p-7 max-md:p-5") %>">
+    <div class="mb-5 flex items-center gap-3"><%= status_badge(@task.status) %></div>
+    <h1 class="mb-3 text-[28px] font-bold tracking-tight break-words text-foreground max-md:text-2xl"><%= @task.title %></h1>
+    <p class="mb-6 min-h-10 text-sm leading-relaxed whitespace-pre-wrap text-muted-foreground"><%= @task.description || "No description has been added." %></p>
+    <div class="flex justify-end gap-2 border-t pt-5">
+      <%= button_to task_path(@task), method: :delete,
+            class: button_classes(variant: :destructive_outline),
+            aria: { label: "Delete #{@task.title}" },
+            form: { data: { turbo_confirm: delete_confirmation(@task) } } do %>
+        <%= icon :trash, size: 16 %> Delete
+      <% end %>
+      <%= link_to "Edit task", edit_task_path(@task), class: button_classes %>
+    </div>
+  </div>
+<% end %>

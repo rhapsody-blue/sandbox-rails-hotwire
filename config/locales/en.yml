@@ -1,0 +1,34 @@
+en:
+  activerecord:
+    models:
+      task:
+        one: Task
+        other: Tasks
+    attributes:
+      task:
+        title: Title
+        description: Description
+        status: Status
+        priority: Priority
+        due_date: Due date
+      task/status:
+        todo: To do
+        in_progress: In progress
+        done: Done
+      task/priority:
+        low: Low
+        medium: Medium
+        high: High
+    errors:
+      models:
+        task:
+          attributes:
+            title:
+              blank: is required
+              too_long: must be %{count} characters or less
+            description:
+              too_long: must be %{count} characters or less
+            status:
+              inclusion: is not a valid status
+            priority:
+              inclusion: is not a valid priority
