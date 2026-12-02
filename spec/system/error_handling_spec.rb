@@ -1,6 +1,10 @@
 require "rails_helper"
 
 RSpec.describe "Error handling" do
+  let(:user) { create(:user) }
+
+  before { sign_in user }
+
   it "shows the global 404 page for an unknown route" do
     visit "/no-such-page"
 
@@ -22,7 +26,7 @@ RSpec.describe "Error handling" do
   end
 
   it "shows an error when deleting a task that was already removed" do
-    task = create(:task, title: "Ghost task")
+    task = create(:task, owner: user, title: "Ghost task")
     visit task_path(task)
     task.destroy!
 
@@ -33,7 +37,7 @@ RSpec.describe "Error handling" do
   end
 
   it "shows an error when saving a task that was already removed" do
-    task = create(:task)
+    task = create(:task, owner: user)
     visit edit_task_path(task)
     task.destroy!
 

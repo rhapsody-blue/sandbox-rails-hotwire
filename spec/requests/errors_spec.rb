@@ -9,7 +9,8 @@ RSpec.describe "Error pages" do
   end
 
   it "renders the 500 page with a retry link for an unexpected error" do
-    allow(Task).to receive(:newest_first).and_raise(ActiveRecord::ConnectionNotEstablished)
+    sign_in create(:user)
+    allow(Task).to receive(:visible_to).and_raise(ActiveRecord::ConnectionNotEstablished)
 
     # The test environment re-raises non-rescuable errors; render them like production does.
     allow(Rails.application).to receive(:env_config)
@@ -23,7 +24,7 @@ RSpec.describe "Error pages" do
   end
 
   it "sends a nonce-based Content Security Policy" do
-    get root_path
+    get new_session_path
 
     expect(response.headers["Content-Security-Policy"]).to match(/script-src 'self' 'nonce-[^']+'/)
   end

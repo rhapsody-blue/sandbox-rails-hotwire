@@ -1,7 +1,11 @@
 require "rails_helper"
 
 RSpec.describe "Edit task" do
-  let!(:task) { create(:task, title: "Original title", status: :todo) }
+  let(:user) { create(:user) }
+
+  before { sign_in user }
+
+  let!(:task) { create(:task, owner: user, title: "Original title", status: :todo) }
 
   it "updates the title and status of a task" do
     visit task_path(task)

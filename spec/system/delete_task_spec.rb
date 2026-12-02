@@ -1,13 +1,17 @@
 require "rails_helper"
 
 RSpec.describe "Delete task" do
+  let(:user) { create(:user) }
+
+  before { sign_in user }
+
   let(:dialog) { find("#confirm-dialog[open]") }
 
   context "from the task list" do
-    let!(:task) { create(:task, title: "Remove me") }
+    let!(:task) { create(:task, owner: user, title: "Remove me") }
 
     before do
-      create(:task, title: "Keep me")
+      create(:task, owner: user, title: "Keep me")
       visit root_path
     end
 
@@ -34,7 +38,7 @@ RSpec.describe "Delete task" do
   end
 
   context "from the detail page" do
-    let!(:task) { create(:task, title: "Detail task") }
+    let!(:task) { create(:task, owner: user, title: "Detail task") }
 
     before { visit task_path(task) }
 

@@ -21,7 +21,8 @@ Rails.application.configure do
   # Render the app's error pages (ErrorsController) instead of full error
   # reports, so specs see what users see. Unexpected exceptions still raise.
   config.consider_all_requests_local = false
-  config.cache_store = :null_store
+  # A real store so SessionsController's rate_limit works (cleared before each example).
+  config.cache_store = :memory_store
 
   # Render exception templates for rescuable exceptions and raise for other exceptions.
   config.action_dispatch.show_exceptions = :rescuable

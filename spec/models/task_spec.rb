@@ -72,6 +72,20 @@ RSpec.describe Task do
     end
   end
 
+  describe ".visible_to" do
+    let(:alice) { create(:user) }
+    let!(:alices_task) { create(:task, owner: alice) }
+    let!(:bobs_task) { create(:task) }
+
+    it "returns only the user's own tasks" do
+      expect(described_class.visible_to(alice)).to contain_exactly(alices_task)
+    end
+
+    it "returns every task for admins" do
+      expect(described_class.visible_to(create(:user, :admin))).to contain_exactly(alices_task, bobs_task)
+    end
+  end
+
   describe ".human_status" do
     it "returns the localized label" do
       expect(described_class.human_status(:in_progress)).to eq("In progress")

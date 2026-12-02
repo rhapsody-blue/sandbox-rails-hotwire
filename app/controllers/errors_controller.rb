@@ -3,6 +3,8 @@
 class ErrorsController < ApplicationController
   # Requests are re-dispatched here with their original method (e.g. a failed POST).
   skip_forgery_protection
+  # Error pages are shown to signed-out visitors too.
+  allow_unauthenticated_access
 
   def show
     status = params[:code].to_i

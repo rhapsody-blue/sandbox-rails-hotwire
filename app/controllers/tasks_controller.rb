@@ -5,21 +5,21 @@ class TasksController < ApplicationController
   rescue_from ActiveRecord::RecordNotFound, with: :task_not_found
 
   def index
-    @tasks = Task.newest_first
+    @tasks = visible_tasks.newest_first
   end
 
   def show
   end
 
   def new
-    @task = Task.new
+    @task = Current.user.tasks.build
   end
 
   def edit
   end
 
   def create
-    @task = Task.new(task_params)
+    @task = Current.user.tasks.build(task_params)
 
     if @task.save
       redirect_to @task
@@ -42,8 +42,14 @@ class TasksController < ApplicationController
   end
 
   private
+    # Tasks outside the user's scope raise RecordNotFound like missing ones,
+    # so other users' task IDs are not disclosed.
     def set_task
-      @task = Task.find(params.expect(:id))
+      @task = visible_tasks.find(params.expect(:id))
+    end
+
+    def visible_tasks
+      Task.visible_to(Current.user)
     end
 
     def task_params

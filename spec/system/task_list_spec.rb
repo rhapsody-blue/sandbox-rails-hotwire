@@ -1,6 +1,10 @@
 require "rails_helper"
 
 RSpec.describe "Task list" do
+  let(:user) { create(:user) }
+
+  before { sign_in user }
+
   it "shows the empty state when there are no tasks" do
     visit root_path
 
@@ -10,8 +14,8 @@ RSpec.describe "Task list" do
   end
 
   it "lists tasks newest first with description and status" do
-    create(:task, title: "Older task", description: "First", status: :done, created_at: 2.days.ago)
-    create(:task, title: "Newer task", description: "Second", status: :in_progress, created_at: 1.day.ago)
+    create(:task, owner: user, title: "Older task", description: "First", status: :done, created_at: 2.days.ago)
+    create(:task, owner: user, title: "Newer task", description: "Second", status: :in_progress, created_at: 1.day.ago)
 
     visit root_path
 
@@ -30,7 +34,7 @@ RSpec.describe "Task list" do
   end
 
   it "opens the task detail page when a task is clicked" do
-    task = create(:task, title: "Open me")
+    task = create(:task, owner: user, title: "Open me")
 
     visit root_path
     click_link "Open me"

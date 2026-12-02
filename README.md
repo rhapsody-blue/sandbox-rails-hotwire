@@ -18,10 +18,33 @@ docker compose up
 
 The application is available at <http://localhost:3002>. Inside the container Puma listens on 3000; Compose publishes it on host port 3002 so it can run next to the other sandboxes on 3000 and 3001.
 
-Load sample tasks:
+Open <http://localhost:3002>. You are sent to the login page. Sign in with one of the development users from `db/seeds.rb` (local development only):
+
+| Email address | Password |
+| --- | --- |
+| `alice@example.com` | `password` |
+| `bob@example.com` | `password` |
+
+Load or reload them, together with sample tasks:
 
 ```sh
 docker compose run --rm app bin/rails db:seed
+```
+
+Each user sees only their own tasks. Admins see and manage every task. Grant or revoke the admin role; the change applies on the next request:
+
+```sh
+docker compose run --rm app bin/rails "users:grant_admin[alice@example.com]"
+```
+
+```sh
+docker compose run --rm app bin/rails "users:revoke_admin[alice@example.com]"
+```
+
+There is no sign-up page or password reset. Create other users in the console:
+
+```sh
+docker compose run --rm app bin/rails runner 'User.create!(email_address: "carol@example.com", password: "password")'
 ```
 
 After editing the `Gemfile`, install the gems and restart:
@@ -50,6 +73,12 @@ Create a migration, then apply it:
 ```sh
 docker compose run --rm app bin/rails generate migration AddSomethingToTasks
 docker compose run --rm app bin/rails db:migrate
+```
+
+If `db:migrate` stops at `AddOwnerToTasks` ("tasks must be empty"), your database still has tasks without an owner from before authentication was added. Recreate it; this deletes all data and seeds the development users:
+
+```sh
+docker compose run --rm app bin/rails db:reset
 ```
 
 Open a database console:

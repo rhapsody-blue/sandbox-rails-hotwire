@@ -12,4 +12,17 @@
       Tasks
     <% end %>
   </nav>
+
+  <% if authenticated? %>
+    <div class="mt-8 border-t pt-4 md:absolute md:inset-x-5 md:bottom-5">
+      <p class="mb-2 truncate text-xs text-muted-foreground">
+        Signed in as <span class="font-medium"><%= Current.user.email_address %></span>
+        <% if Current.user.admin? %>(admin)<% end %>
+      </p>
+      <%= button_to session_path, method: :delete, class: button_classes(variant: :ghost, size: :menu) do %>
+        <%= icon :log_out, size: 14 %>
+        Log out
+      <% end %>
+    </div>
+  <% end %>
 </aside>

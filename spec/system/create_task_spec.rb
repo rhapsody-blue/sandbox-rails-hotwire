@@ -1,6 +1,10 @@
 require "rails_helper"
 
 RSpec.describe "Create task" do
+  let(:user) { create(:user) }
+
+  before { sign_in user }
+
   it "creates a task and shows it on the detail page and in the list" do
     visit new_task_path
 

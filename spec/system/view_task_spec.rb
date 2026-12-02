@@ -1,8 +1,12 @@
 require "rails_helper"
 
 RSpec.describe "View task" do
+  let(:user) { create(:user) }
+
+  before { sign_in user }
+
   it "shows all task information and actions" do
-    task = create(:task, title: "Detailed task", description: "Line one\nLine two", status: :done)
+    task = create(:task, owner: user, title: "Detailed task", description: "Line one\nLine two", status: :done)
 
     visit task_path(task)
 
@@ -14,7 +18,7 @@ RSpec.describe "View task" do
   end
 
   it "shows a placeholder when the task has no description" do
-    task = create(:task, description: nil)
+    task = create(:task, owner: user, description: nil)
 
     visit task_path(task)
 
@@ -22,7 +26,7 @@ RSpec.describe "View task" do
   end
 
   it "goes back to the task list" do
-    task = create(:task)
+    task = create(:task, owner: user)
 
     visit task_path(task)
     click_on "Back to tasks"

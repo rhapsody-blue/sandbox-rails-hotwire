@@ -2,7 +2,7 @@
 # components of sandbox-nextjs. There is no tailwind-merge here, so callers add
 # only classes that do not conflict with these (pick a variant/size instead).
 module UiHelper
-  BUTTON_BASE = "inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent " \
+  BUTTON_BASE = "inline-flex shrink-0 items-center rounded-lg border border-transparent " \
                 "bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none " \
                 "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px " \
                 "disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0".freeze
@@ -16,10 +16,12 @@ module UiHelper
     destructive_outline: "border-border bg-background text-destructive hover:bg-destructive/10"
   }.freeze
 
+  # Sizes also set the horizontal alignment, so :menu can left-align its content.
   BUTTON_SIZES = {
-    default: "h-8 gap-2 px-2.5 text-sm",
-    form: "h-9 gap-2 px-3 text-xs",
-    icon: "size-8"
+    default: "h-8 justify-center gap-2 px-2.5 text-sm",
+    form: "h-9 justify-center gap-2 px-3 text-xs",
+    icon: "size-8 justify-center",
+    menu: "h-7 w-full justify-start gap-2 px-2.5 text-xs"
   }.freeze
 
   FIELD_CLASSES = "w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 text-sm font-normal " \
@@ -36,6 +38,7 @@ module UiHelper
     chevron_down: '<path d="m6 9 6 6 6-6"/>',
     circle_alert: '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/>' \
                   '<line x1="12" x2="12.01" y1="16" y2="16"/>',
+    log_out: '<path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>',
     list_todo: '<rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/>' \
                '<path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>',
     plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
