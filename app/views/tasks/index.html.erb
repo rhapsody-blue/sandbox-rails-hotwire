@@ -1,0 +1,38 @@
+<%= page_content do %>
+  <div class="mb-6 flex items-center justify-between gap-4">
+    <div>
+      <h1 class="mb-1 text-2xl font-bold text-foreground">Tasks</h1>
+      <p class="m-0 text-sm text-muted-foreground">Create and manage your tasks.</p>
+    </div>
+    <%= link_to new_task_path, class: button_classes do %>
+      <%= icon :plus, size: 17 %>
+      New task
+    <% end %>
+  </div>
+
+  <div class="<%= card_classes("rounded-lg") %>">
+    <% if @tasks.any? %>
+      <div class="relative w-full overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b bg-muted/30">
+              <th class="h-10 py-0 pr-2 pl-5 text-left align-middle font-medium whitespace-nowrap text-foreground">Task</th>
+              <th class="h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground">Status</th>
+              <th class="h-10 py-0 pr-4 pl-2 text-right align-middle"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="tasks" class="[&_tr:last-child]:border-0">
+            <%= render partial: "tasks/task_row", collection: @tasks, as: :task %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <div class="flex min-h-56 flex-col items-center justify-center p-8 text-center">
+        <%= icon :list_todo, size: 32, class: "mb-3 text-muted-foreground" %>
+        <h2 class="mb-1 text-base font-semibold">No tasks yet</h2>
+        <p class="mb-4 text-sm text-muted-foreground">Create a task to get started.</p>
+        <%= link_to "Create task", new_task_path, class: button_classes(variant: :outline) %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

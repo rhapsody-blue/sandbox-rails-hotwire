@@ -1,0 +1,11 @@
+#!/bin/sh -e
+
+# Entrypoint of the `test` Compose service: installs gems, prepares the test
+# database, builds Tailwind CSS (system specs render real pages), then runs
+# RSpec with the given arguments.
+
+bundle install --quiet
+bin/rails db:prepare
+bin/rails tailwindcss:build
+
+exec bundle exec rspec "$@"

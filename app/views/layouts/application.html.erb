@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full antialiased">
+  <head>
+    <%= render "layouts/head" %>
+  </head>
+
+  <body class="min-h-full">
+    <div class="min-h-screen">
+      <%= render "layouts/sidebar" %>
+      <main class="min-h-screen md:ml-56">
+        <%= yield %>
+      </main>
+    </div>
+
+    <%= render "layouts/confirm_dialog" %>
+  </body>
+</html>

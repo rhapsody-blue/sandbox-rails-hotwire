@@ -1,0 +1,14 @@
+<% content_for :title, "Error" %>
+
+<%= page_content do %>
+  <%= render "shared/alert" do %>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <span>An unexpected error occurred. Please try again.</span>
+      <% if @retry_path %>
+        <%= link_to "Retry", @retry_path, class: button_classes(variant: :outline, size: :form), data: { turbo: false } %>
+      <% else %>
+        <%= link_to "Return to tasks", root_path, class: button_classes(variant: :outline, size: :form) %>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

@@ -1,0 +1,19 @@
+<tr id="<%= dom_id(task) %>" class="border-b transition-colors hover:bg-muted/50">
+  <td class="max-w-0 py-2 pr-2 pl-5 align-middle">
+    <%= link_to task_path(task), class: "grid gap-1" do %>
+      <strong class="truncate font-medium text-foreground hover:text-primary"><%= task.title %></strong>
+      <% if task.description %>
+        <span class="truncate text-xs text-muted-foreground"><%= task.description %></span>
+      <% end %>
+    <% end %>
+  </td>
+  <td class="p-2 align-middle whitespace-nowrap"><%= status_badge(task.status) %></td>
+  <td class="py-2 pr-4 pl-2 text-right align-middle whitespace-nowrap">
+    <%= button_to task_path(task), method: :delete,
+          class: button_classes(variant: :ghost, size: :icon),
+          aria: { label: "Delete #{task.title}" },
+          form: { class: "inline-flex", data: { turbo_confirm: delete_confirmation(task) } } do %>
+      <%= icon :trash, size: 16 %>
+    <% end %>
+  </td>
+</tr>

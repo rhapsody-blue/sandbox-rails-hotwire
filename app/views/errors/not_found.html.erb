@@ -1,0 +1,10 @@
+<% content_for :title, "Page not found" %>
+
+<section class="flex min-h-[50vh] flex-col items-center justify-center px-6 text-center">
+  <div class="mb-3 grid size-[46px] place-items-center rounded-2xl bg-violet-50 text-violet-600">
+    <%= icon :list_todo, size: 22 %>
+  </div>
+  <h1 class="mb-2 text-2xl font-bold">Page not found</h1>
+  <p class="mb-4 text-xs text-muted-foreground">We couldn&rsquo;t find the page you were looking for.</p>
+  <%= link_to "Return to tasks", root_path, class: button_classes(size: :form) %>
+</section>
